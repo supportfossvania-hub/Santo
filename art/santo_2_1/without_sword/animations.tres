@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/idle_001.png" id="idle_001"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/walk_001.png" id="walk_001"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/walk_002.png" id="walk_002"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/walk_003.png" id="walk_003"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/walk_004.png" id="walk_004"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/walk_005.png" id="walk_005"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/walk_006.png" id="walk_006"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/jump_001.png" id="jump_001"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/jump_002.png" id="jump_002"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/jump_003.png" id="jump_003"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/jump_004.png" id="jump_004"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/jump_005.png" id="jump_005"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/jump_006.png" id="jump_006"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/jump_007.png" id="jump_007"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/jump_008.png" id="jump_008"]
+[ext_resource type="Texture2D" path="res://art/santo_2_1/without_sword/stand_001.png" id="stand_001"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("stand_001")},
+{"duration": 1.0, "texture": ExtResource("idle_001")}],
+"loop": true,
+"name": &"idle",
+"speed": 0.666667
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("walk_001")},
+{"duration": 1.0, "texture": ExtResource("walk_002")},
+{"duration": 1.0, "texture": ExtResource("walk_003")},
+{"duration": 1.0, "texture": ExtResource("walk_004")},
+{"duration": 1.0, "texture": ExtResource("walk_005")},
+{"duration": 1.0, "texture": ExtResource("walk_006")}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("jump_001")},
+{"duration": 1.0, "texture": ExtResource("jump_002")},
+{"duration": 1.0, "texture": ExtResource("jump_003")},
+{"duration": 1.0, "texture": ExtResource("jump_004")},
+{"duration": 1.0, "texture": ExtResource("jump_005")},
+{"duration": 1.0, "texture": ExtResource("jump_006")},
+{"duration": 1.0, "texture": ExtResource("jump_007")},
+{"duration": 1.0, "texture": ExtResource("jump_008")}],
+"loop": false,
+"name": &"jump",
+"speed": 8.0
+}]

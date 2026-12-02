@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cubvm8nxk24aa"]
+
+[ext_resource type="PackedScene" path="res://ui/ChatBox.tscn" id="2_n2rm1"]
+[ext_resource type="PackedScene" path="res://characters/Player.tscn" id="player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahkhk"]
+size = Vector2(3029.25, 47.5)
+
+[node name="Room" type="Node2D" unique_id=1468033674]
+metadata/world_origin_xz = Vector2i(0, 0)
+metadata/floor_depth = 400
+
+[node name="Player" parent="." unique_id=993380763 instance=ExtResource("player")]
+position = Vector2(168, 417)
+
+[node name="ChatBox" parent="Player" unique_id=830398150 instance=ExtResource("2_n2rm1")]
+position = Vector2(0, -120)
+dialogue_text = "Hello Dekotaaa"
+next_lines = PackedStringArray("Does this look good", "Or bad?", "As a prototype", "Rate from 1-10!!!")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=552158057]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1970194458]
+position = Vector2(830.75, 488)
+shape = SubResource("RectangleShape2D_ahkhk")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1194466791]
+offset_left = -409.0
+offset_top = 464.0
+offset_right = 1707.0
+offset_bottom = 511.0
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1915248216]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=873729663]
+position = Vector2(-469.375, 3628.25)
+shape = SubResource("RectangleShape2D_ahkhk")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2" unique_id=1734819597]
+offset_left = -5013.0
+offset_top = 3598.0
+offset_right = 1052.0
+offset_bottom = 3609.0

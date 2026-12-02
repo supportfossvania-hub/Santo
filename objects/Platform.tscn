@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://objects/platform.gd" id="platform"]
+
+[sub_resource type="RectangleShape2D" id="PlatformShape"]
+size = Vector2(860, 24)
+
+[node name="Platform" type="StaticBody2D"]
+script = ExtResource("platform")
+
+[node name="PlatformVisual" type="Polygon2D" parent="."]
+color = Color(0.816, 0.545, 0.329, 1)
+polygon = PackedVector2Array(-430, -12, 430, -12, 430, 12, -430, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("PlatformShape")

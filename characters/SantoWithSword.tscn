@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://characters/Player.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://art/santo_2_1/with_sword/animations.tres" id="sword_frames"]
+
+[node name="SantoWithSword" instance=ExtResource("base")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("sword_frames")
