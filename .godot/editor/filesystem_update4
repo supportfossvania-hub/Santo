@@ -4,3 +4,6 @@ res://rooms/Churchroom.gd
 res://FadeTransition.tscn
 res://fade_transition.gd
 res://rooms/Church.tscn
+res://ui/ChatBox.tscn
+res://ui/chat_box.gd
+res://rooms/dialogue_trigger.gd

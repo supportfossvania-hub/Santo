@@ -2,10 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://d3g3a5clmqcl4" path="res://characters/Player.tscn" id="1_gkrqa"]
 [ext_resource type="PackedScene" path="res://objects/Greg.tscn" id="2_8ncgc"]
-[ext_resource type="PackedScene" path="res://ui/ChatBox.tscn" id="3_2puby"]
+[ext_resource type="PackedScene" uid="uid://bollwrgtni6hi" path="res://ui/ChatBox.tscn" id="3_2puby"]
+[ext_resource type="Script" uid="uid://b62xypoig4tuf" path="res://rooms/dialogue_trigger.gd" id="4_2puby"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j6uel"]
 size = Vector2(593, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahkhk"]
+size = Vector2(639, 320.5)
 
 [node name="Church" type="Node2D" unique_id=680280555]
 
@@ -24,10 +28,20 @@ offset_bottom = 232.0
 [node name="Player" parent="." unique_id=85513266 instance=ExtResource("1_gkrqa")]
 position = Vector2(-38, 173)
 
+[node name="ChatBox" parent="Player" unique_id=158559604 instance=ExtResource("3_2puby")]
+position = Vector2(0, -106)
+
 [node name="Greg" parent="." unique_id=773757576 instance=ExtResource("2_8ncgc")]
 position = Vector2(403, 213)
 
-[node name="ChatBox" parent="Greg" unique_id=1325583995 instance=ExtResource("3_2puby")]
-position = Vector2(0, -106)
-dialogue_text = "Wassup"
-next_lines = PackedStringArray("My name is greg", "I am a pastor", "Sadly i dont have art for myself yet", "How does this look besides from the stupid placeholder art (it is designed to be)")
+[node name="ChatBox" parent="Greg" unique_id=1573939049 instance=ExtResource("3_2puby")]
+position = Vector2(-8, -94)
+
+[node name="DialogueTrigger" type="Area2D" parent="." unique_id=665467630 node_paths=PackedStringArray("speakers")]
+script = ExtResource("4_2puby")
+speakers = [NodePath("../Greg/ChatBox"), NodePath("../Player/ChatBox"), NodePath("../Greg/ChatBox"), NodePath("../Player/ChatBox")]
+lines = PackedStringArray("Hello, I am so sorry Santo i swear we will find Lucia", "Nigger", "Nigger", "Nigger")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTrigger" unique_id=799641982]
+position = Vector2(0, -95)
+shape = SubResource("RectangleShape2D_ahkhk")

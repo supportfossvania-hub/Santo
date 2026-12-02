@@ -1,27 +1,49 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://bollwrgtni6hi"]
 
-[ext_resource type="Script" path="res://ui/chat_box.gd" id="1"]
-[ext_resource type="Texture2D" path="res://ui/ChatBox.png" id="2"]
-[ext_resource type="FontFile" path="res://ui/fonts/PixelOperator.ttf" id="3"]
+[ext_resource type="Script" uid="uid://dqye3ysxplwjq" path="res://ui/chat_box.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cxtae6358cach" path="res://ui/ChatBox.png" id="2"]
+[ext_resource type="FontFile" uid="uid://k7sep775te1l" path="res://ui/fonts/PixelOperator.ttf" id="3"]
 
-[node name="ChatBox" type="Node2D"]
-texture_filter = 1
+[sub_resource type="StyleBoxEmpty" id="Padding"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 11.0
+
+[node name="ChatBox" type="Node2D" unique_id=158559604]
 z_index = 1
+texture_filter = 1
 script = ExtResource("1")
 
-[node name="Bubble" type="NinePatchRect" parent="."]
+[node name="Layout" type="Node2D" parent="." unique_id=1161357769]
+scale = Vector2(2, 2)
+
+[node name="Dialogue" type="RichTextLabel" parent="Layout" unique_id=1148209618]
+unique_name_in_owner = true
+offset_left = -4.0
+offset_top = -32.0
+offset_right = 116.0
+grow_vertical = 0
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.306, 0.176, 0.118, 1)
+theme_override_fonts/normal_font = ExtResource("3")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_styles/normal = SubResource("Padding")
+text = "Hello!"
+fit_content = true
+scroll_active = false
+visible_characters_behavior = 1
+
+[node name="Bubble" type="NinePatchRect" parent="Layout/Dialogue" unique_id=1630601891]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+pivot_offset_ratio = Vector2(0.5, 0)
 texture = ExtResource("2")
 region_rect = Rect2(4, 10, 38, 26)
 patch_margin_left = 13
 patch_margin_top = 5
 patch_margin_right = 6
 patch_margin_bottom = 9
-
-[node name="Dialogue" type="Label" parent="."]
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 32
-theme_override_colors/font_color = Color(0.306, 0.176, 0.118, 1)
-autowrap_mode = 3
-visible_characters_behavior = 1
