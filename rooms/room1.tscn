@@ -1,22 +1,26 @@
 [gd_scene format=3 uid="uid://cubvm8nxk24aa"]
 
-[ext_resource type="PackedScene" path="res://ui/ChatBox.tscn" id="2_n2rm1"]
-[ext_resource type="PackedScene" path="res://characters/Player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://daicqrhpie2o8" path="res://rooms/Churchroom.gd" id="3_w4cg4"]
+[ext_resource type="Texture2D" uid="uid://c5rf17c4bxude" path="res://art/Church.webp" id="3_yv82f"]
+[ext_resource type="PackedScene" uid="uid://ca1bh1uuyohve" path="res://rooms/Church.tscn" id="4_w4cg4"]
+[ext_resource type="PackedScene" uid="uid://d3g3a5clmqcl4" path="res://characters/Player.tscn" id="player"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahkhk"]
 size = Vector2(3029.25, 47.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j6uel"]
+size = Vector2(165.00006, 178.85005)
 
 [node name="Room" type="Node2D" unique_id=1468033674]
 metadata/world_origin_xz = Vector2i(0, 0)
 metadata/floor_depth = 400
 
 [node name="Player" parent="." unique_id=993380763 instance=ExtResource("player")]
-position = Vector2(168, 417)
+z_index = 1
+position = Vector2(0, 464)
 
-[node name="ChatBox" parent="Player" unique_id=830398150 instance=ExtResource("2_n2rm1")]
-position = Vector2(0, -120)
-dialogue_text = "Hello Dekotaaa"
-next_lines = PackedStringArray("Does this look good", "Or bad?", "As a prototype", "Rate from 1-10!!!")
+[node name="Camera2D" parent="Player" index="2" unique_id=1698016138]
+position = Vector2(0, -334)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=552158057]
 
@@ -31,6 +35,7 @@ offset_right = 1707.0
 offset_bottom = 511.0
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1915248216]
+position = Vector2(0, -59)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=873729663]
 position = Vector2(-469.375, 3628.25)
@@ -41,3 +46,22 @@ offset_left = -5013.0
 offset_top = 3598.0
 offset_right = 1052.0
 offset_bottom = 3609.0
+
+[node name="Church" type="Sprite2D" parent="." unique_id=513517468]
+z_index = -10
+position = Vector2(332, 203.00002)
+scale = Vector2(5, 5)
+texture = ExtResource("3_yv82f")
+
+[node name="Church-Door" type="Area2D" parent="Church" unique_id=939027268]
+position = Vector2(-66.799995, -36.000004)
+scale = Vector2(0.19999999, 0.19999999)
+script = ExtResource("3_w4cg4")
+destination_scene = ExtResource("4_w4cg4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Church/Church-Door" unique_id=536293386]
+position = Vector2(328.5, 341.425)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_j6uel")
+
+[editable path="Player"]

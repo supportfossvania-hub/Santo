@@ -1,2 +1,6 @@
 res://rooms/room1.tscn
-res://characters/player.gd
+res://characters/Player.tscn
+res://rooms/Churchroom.gd
+res://FadeTransition.tscn
+res://fade_transition.gd
+res://rooms/Church.tscn

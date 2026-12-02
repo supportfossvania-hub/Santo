@@ -1,27 +1,31 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://d3g3a5clmqcl4"]
 
-[ext_resource path="res://characters/player.gd" type="Script" id="0"]
-[ext_resource path="res://art/santo_2_1/without_sword/animations.tres" type="SpriteFrames" id="1"]
+[ext_resource type="Script" uid="uid://d3i5wkr5l3p1d" path="res://characters/player.gd" id="0"]
+[ext_resource type="SpriteFrames" path="res://art/santo_2_1/without_sword/animations.tres" id="1"]
 
 [sub_resource type="CapsuleShape2D" id="PlayerCapsule"]
 radius = 23.0
 height = 82.0
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=85513266 groups=["player"]]
 script = ExtResource("0")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = ExtResource("1")
-animation = &"idle"
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=491477055]
 position = Vector2(0, -56)
 scale = Vector2(5, 5)
+sprite_frames = ExtResource("1")
+animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1637316593]
 position = Vector2(0, -42)
 shape = SubResource("PlayerCapsule")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1698016138]
 position = Vector2(0, -40)
 process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.35
+drag_right_margin = 0.0
