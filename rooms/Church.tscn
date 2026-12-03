@@ -1,47 +1,37 @@
 [gd_scene format=3 uid="uid://ca1bh1uuyohve"]
 
 [ext_resource type="PackedScene" uid="uid://d3g3a5clmqcl4" path="res://characters/Player.tscn" id="1_gkrqa"]
-[ext_resource type="PackedScene" path="res://objects/Greg.tscn" id="2_8ncgc"]
-[ext_resource type="PackedScene" uid="uid://bollwrgtni6hi" path="res://ui/ChatBox.tscn" id="3_2puby"]
-[ext_resource type="Script" uid="uid://b62xypoig4tuf" path="res://rooms/dialogue_trigger.gd" id="4_2puby"]
+[ext_resource type="Script" uid="uid://c10t6obb4l3b3" path="res://rooms/church_door.gd" id="2_hcwax"]
+[ext_resource type="PackedScene" uid="uid://cubvm8nxk24aa" path="res://rooms/room1.tscn" id="3_8ncgc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j6uel"]
-size = Vector2(593, 19)
+size = Vector2(684, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahkhk"]
-size = Vector2(639, 320.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ncgc"]
+size = Vector2(515.00006, 375.8501)
 
-[node name="Church" type="Node2D" unique_id=680280555]
-
-[node name="Node2D" type="StaticBody2D" parent="." unique_id=2130855073]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D" unique_id=1415773366]
-position = Vector2(186.5, 222.5)
-shape = SubResource("RectangleShape2D_j6uel")
-
-[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=1871404831]
-offset_left = -110.0
-offset_top = 213.0
-offset_right = 483.0
-offset_bottom = 232.0
+[node name="Church" type="Node2D" unique_id=960129624]
 
 [node name="Player" parent="." unique_id=85513266 instance=ExtResource("1_gkrqa")]
-position = Vector2(-38, 173)
+position = Vector2(278, 51)
 
-[node name="ChatBox" parent="Player" unique_id=158559604 instance=ExtResource("3_2puby")]
-position = Vector2(0, -106)
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=157754291]
+position = Vector2(0, 92)
 
-[node name="Greg" parent="." unique_id=773757576 instance=ExtResource("2_8ncgc")]
-position = Vector2(403, 213)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1499566806]
+position = Vector2(332, 0)
+shape = SubResource("RectangleShape2D_j6uel")
 
-[node name="ChatBox" parent="Greg" unique_id=1573939049 instance=ExtResource("3_2puby")]
-position = Vector2(-8, -94)
+[node name="DoorSpawn" type="Marker2D" parent="." unique_id=1359772077]
+position = Vector2(29, 34)
 
-[node name="DialogueTrigger" type="Area2D" parent="." unique_id=665467630 node_paths=PackedStringArray("speakers")]
-script = ExtResource("4_2puby")
-speakers = [NodePath("../Greg/ChatBox"), NodePath("../Player/ChatBox"), NodePath("../Greg/ChatBox"), NodePath("../Player/ChatBox")]
-lines = PackedStringArray("Hello, I am so sorry Santo i swear we will find Lucia", "Nigger", "Nigger", "Nigger")
+[node name="Church-Door" type="Area2D" parent="." unique_id=1345847178]
+position = Vector2(-37.799995, -2.0000038)
+scale = Vector2(0.19999999, 0.19999999)
+script = ExtResource("2_hcwax")
+destination_scene = ExtResource("3_8ncgc")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueTrigger" unique_id=799641982]
-position = Vector2(0, -95)
-shape = SubResource("RectangleShape2D_ahkhk")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Church-Door" unique_id=281877687]
+position = Vector2(401.5001, 242.92499)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_8ncgc")

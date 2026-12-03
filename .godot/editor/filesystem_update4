@@ -1,9 +1,5 @@
 res://rooms/room1.tscn
-res://characters/Player.tscn
-res://rooms/Churchroom.gd
-res://FadeTransition.tscn
-res://fade_transition.gd
+res://rooms/church_door.gd
+res://ui/FadeTransition.tscn
 res://rooms/Church.tscn
-res://ui/ChatBox.tscn
-res://ui/chat_box.gd
-res://rooms/dialogue_trigger.gd
+res://fade_transition.gd

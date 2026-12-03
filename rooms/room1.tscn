@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://cubvm8nxk24aa"]
 
-[ext_resource type="Script" uid="uid://daicqrhpie2o8" path="res://rooms/Churchroom.gd" id="3_w4cg4"]
+[ext_resource type="Texture2D" uid="uid://dgtjd7xmvtarv" path="res://art/Gravel.png" id="2_ilnpg"]
+[ext_resource type="Script" uid="uid://c10t6obb4l3b3" path="res://rooms/church_door.gd" id="3_w4cg4"]
 [ext_resource type="Texture2D" uid="uid://c5rf17c4bxude" path="res://art/Church.webp" id="3_yv82f"]
 [ext_resource type="PackedScene" uid="uid://ca1bh1uuyohve" path="res://rooms/Church.tscn" id="4_w4cg4"]
 [ext_resource type="PackedScene" uid="uid://d3g3a5clmqcl4" path="res://characters/Player.tscn" id="player"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahkhk"]
-size = Vector2(3029.25, 47.5)
+size = Vector2(3057.375, 117.75)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j6uel"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_st11p"]
 size = Vector2(165.00006, 178.85005)
 
 [node name="Room" type="Node2D" unique_id=1468033674]
@@ -19,37 +20,49 @@ metadata/floor_depth = 400
 z_index = 1
 position = Vector2(0, 464)
 
+[node name="AnimatedSprite2D" parent="Player" index="0" unique_id=491477055]
+position = Vector2(0, -59)
+
 [node name="Camera2D" parent="Player" index="2" unique_id=1698016138]
 position = Vector2(0, -334)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=552158057]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1970194458]
-position = Vector2(830.75, 488)
+position = Vector2(816.6875, 452.875)
 shape = SubResource("RectangleShape2D_ahkhk")
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1194466791]
-offset_left = -409.0
-offset_top = 464.0
-offset_right = 1707.0
-offset_bottom = 511.0
+[node name="TextureRect" type="TextureRect" parent="StaticBody2D" unique_id=1420237365]
+offset_left = -114.0
+offset_top = 383.0
+offset_right = 453.0
+offset_bottom = 526.0
+texture = ExtResource("2_ilnpg")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1915248216]
-position = Vector2(0, -59)
+[node name="TextureRect2" type="TextureRect" parent="StaticBody2D" unique_id=131882083]
+offset_left = -681.0
+offset_top = 388.0
+offset_right = -114.0
+offset_bottom = 531.0
+texture = ExtResource("2_ilnpg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=873729663]
-position = Vector2(-469.375, 3628.25)
-shape = SubResource("RectangleShape2D_ahkhk")
+[node name="TextureRect3" type="TextureRect" parent="StaticBody2D" unique_id=579682271]
+offset_left = 453.0
+offset_top = 388.0
+offset_right = 1020.0
+offset_bottom = 531.0
+texture = ExtResource("2_ilnpg")
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D2" unique_id=1734819597]
-offset_left = -5013.0
-offset_top = 3598.0
-offset_right = 1052.0
-offset_bottom = 3609.0
+[node name="TextureRect4" type="TextureRect" parent="StaticBody2D" unique_id=1960840343]
+offset_left = 1020.0
+offset_top = 388.0
+offset_right = 1587.0
+offset_bottom = 531.0
+texture = ExtResource("2_ilnpg")
 
 [node name="Church" type="Sprite2D" parent="." unique_id=513517468]
 z_index = -10
-position = Vector2(332, 203.00002)
+position = Vector2(352, 130.00002)
 scale = Vector2(5, 5)
 texture = ExtResource("3_yv82f")
 
@@ -62,6 +75,9 @@ destination_scene = ExtResource("4_w4cg4")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Church/Church-Door" unique_id=536293386]
 position = Vector2(328.5, 341.425)
 scale = Vector2(0.99999976, 0.99999976)
-shape = SubResource("RectangleShape2D_j6uel")
+shape = SubResource("RectangleShape2D_st11p")
+
+[node name="DoorSpawn" type="Marker2D" parent="." unique_id=1032025979]
+position = Vector2(327, 364)
 
 [editable path="Player"]

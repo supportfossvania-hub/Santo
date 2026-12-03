@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://di5s4qy3kt3lr"]
 
-[ext_resource type="Script" uid="uid://bkahm0eld2j8h" path="res://fade_transition.gd" id="1_eq6jx"]
+[ext_resource type="Script" uid="uid://bkahm0eld2j8h" path="res://fade_transition.gd" id="1_0g6n2"]
 
 [sub_resource type="Animation" id="Animation_85vba"]
 length = 0.001
@@ -40,7 +40,7 @@ _data = {
 
 [node name="FadeTransition" type="CanvasLayer" unique_id=1762667893]
 layer = 100
-script = ExtResource("1_eq6jx")
+script = ExtResource("1_0g6n2")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=959161155]
 anchors_preset = 15
